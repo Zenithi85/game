@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Jogo 3D - Evite o Inimigo!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"> <!-- Fonte moderna -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Meu Jogo 3D</h1>
+        <p>Evite a esfera vermelha e sobreviva para ganhar pontos!</p>
+    </header>
+    
+    <main>
+        <div id="ui">
+            <div id="score">Pontos: 0</div>
+            <div id="instructions">
+                <h2>Controles:</h2>
+                <ul>
+                    <li>W / Seta ↑: Mover para frente/trás</li>
+                    <li>A / Seta ←: Mover para esquerda</li>
+                    <li>D / Seta →: Mover para direita</li>
+                    <li>S / Seta ↓: Mover para baixo (opcional)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas> <!-- Canvas pra renderizar o 3D -->
+        
+        <noscript>
+            <p>Seu navegador não suporta JavaScript ou WebGL. Ative para jogar!</p>
+        </noscript>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
