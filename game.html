@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Jogo 3D - Evite o Inimigo!</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"> <!-- Fonte moderna -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Polyfill pra WebGL em navegadores antigos (opcional, mas bom pra compatibilidade) -->
+    <script src="https://cdn.jsdelivr.net/npm/webgl-polyfill@0.2.0/dist/webgl-polyfill.js"></script>
+    <!-- Three.js r180 - versão mais recente (setembro 2025) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r180/three.min.js"></script>
 </head>
 <body>
     <header>
@@ -24,11 +27,12 @@
                     <li>A / Seta ←: Mover para esquerda</li>
                     <li>D / Seta →: Mover para direita</li>
                     <li>S / Seta ↓: Mover para baixo (opcional)</li>
+                    <li>Espaço: Pulo</li>
                 </ul>
             </div>
         </div>
         
-        <canvas id="gameCanvas"></canvas> <!-- Canvas pra renderizar o 3D -->
+        <canvas id="gameCanvas"></canvas>
         
         <noscript>
             <p>Seu navegador não suporta JavaScript ou WebGL. Ative para jogar!</p>
