@@ -2,30 +2,32 @@
 let scene, camera, renderer, cube, enemy, ground;
 let score = 0;
 let scoreElement = document.getElementById('score');
-let keys = {}; // Para rastrear teclas pressionadas
-let velocityY = 0; // Para gravidade
+let keys = {};
+let velocityY = 0;
 const gravity = -0.005;
-const jumpForce = 0.02; // Não usei pulo, mas pode adicionar
-let gameTime = 0; // Para pontuação por tempo
+const jumpForce = 0.02;
+let gameTime = 0;
 
 // Função para inicializar a cena
 function init() {
     // Cena
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x87CEEB); // Céu azul
-    scene.fog = new THREE.Fog(0x87CEEB, 10, 50); // Névoa pra profundidade
+    scene.background = new THREE.Color(0x87CEEB);
+    scene.fog = new THREE.Fog(0x87CEEB, 10, 50);
 
     // Câmera
     camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 2, 5); // Posição elevada pra ver o chão
+    camera.position.set(0, 2, 5);
 
-    // Renderizador
-    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gameCanvas'), antialias: true });
+    // Renderizador (otimizado pra DPI alto em dispositivos modernos)
+    const canvas = document.getElementById('gameCanvas');
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Suporte a retina/DPI alto
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true; // Sombras básicas
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap; // Tipo padrão em r180
 
-    // Chão (plano verde)
+    // Chão
     const groundGeometry = new THREE.PlaneGeometry(20, 20);
     const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x228B22 });
     ground = new THREE.Mesh(groundGeometry, groundMaterial);
@@ -34,7 +36,7 @@ function init() {
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // Cubo (jogador - verde)
+    // Cubo (jogador)
     const cubeGeometry = new THREE.BoxGeometry(1, 1, 1);
     const cubeMaterial = new THREE.MeshLambertMaterial({ color: 0x00ff00 });
     cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
@@ -42,7 +44,7 @@ function init() {
     cube.castShadow = true;
     scene.add(cube);
 
-    // Esfera inimiga (vermelha, move aleatoriamente)
+    // Esfera inimiga
     const enemyGeometry = new THREE.SphereGeometry(0.5, 32, 32);
     const enemyMaterial = new THREE.MeshLambertMaterial({ color: 0xff0000 });
     enemy = new THREE.Mesh(enemyGeometry, enemyMaterial);
@@ -50,7 +52,7 @@ function init() {
     enemy.castShadow = true;
     scene.add(enemy);
 
-    // Iluminação melhorada
+    // Iluminação
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambientLight);
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
@@ -60,7 +62,7 @@ function init() {
     directionalLight.shadow.mapSize.height = 2048;
     scene.add(directionalLight);
 
-    // Controles de teclado
+    // Controles
     document.addEventListener('keydown', (event) => { keys[event.code] = true; });
     document.addEventListener('keyup', (event) => { keys[event.code] = false; });
 
@@ -68,59 +70,51 @@ function init() {
     animate();
 }
 
-// Função de movimento
+// Movimentos (sem mudanças)
 function movePlayer() {
     const speed = 0.05;
     if (keys['KeyW'] || keys['ArrowUp']) cube.position.z -= speed;
     if (keys['KeyS'] || keys['ArrowDown']) cube.position.z += speed;
     if (keys['KeyA'] || keys['ArrowLeft']) cube.position.x -= speed;
     if (keys['KeyD'] || keys['ArrowRight']) cube.position.x += speed;
-    if (keys['KeySpace']) velocityY = jumpForce; // Pulo opcional com espaço
+    if (keys['Space']) velocityY = jumpForce;
 
-    // Gravidade
     velocityY += gravity;
     cube.position.y += velocityY;
 
-    // Colisão com o chão
     if (cube.position.y <= 0) {
         cube.position.y = 0;
         velocityY = 0;
     }
 
-    // Manter no bounds
     cube.position.x = Math.max(-9, Math.min(9, cube.position.x));
     cube.position.z = Math.max(-9, Math.min(9, cube.position.z));
 }
 
-// Movimento do inimigo (simples: vai e volta no X)
 function moveEnemy() {
-    gameTime += 0.016; // Aproximado por frame
-    enemy.position.x = 3 * Math.sin(gameTime * 0.5); // Movimento sinusoidal
-    enemy.position.y = Math.abs(Math.sin(gameTime)) * 2; // Subindo e descendo
+    gameTime += 0.016;
+    enemy.position.x = 3 * Math.sin(gameTime * 0.5);
+    enemy.position.y = Math.abs(Math.sin(gameTime)) * 2;
 }
 
-// Verificar colisão simples (distância entre cubo e esfera)
 function checkCollision() {
     const distance = cube.position.distanceTo(enemy.position);
-    if (distance < 1.2) { // Raio de colisão
-        score = Math.max(0, score - 1); // Perde 1 ponto
+    if (distance < 1.2) {
+        score = Math.max(0, score - 1);
         updateScore();
-        // Pode adicionar reset de posição aqui
     }
 }
 
-// Atualizar pontuação (ganha 1 a cada 5s sem colidir)
 function updateScore() {
-    if (gameTime > 5) { // A cada 5s
+    if (gameTime > 5) {
         score++;
         gameTime = 0;
         scoreElement.textContent = `Pontos: ${score}`;
-        scoreElement.classList.add('gain'); // Animação CSS
+        scoreElement.classList.add('gain');
         setTimeout(() => scoreElement.classList.remove('gain'), 500);
     }
 }
 
-// Loop de animação
 function animate() {
     requestAnimationFrame(animate);
 
@@ -129,10 +123,8 @@ function animate() {
     checkCollision();
     updateScore();
 
-    // Rotação sutil do cubo pra visual
     cube.rotation.y += 0.005;
 
-    // Seguir o jogador com a câmera
     camera.position.x = cube.position.x;
     camera.position.z = cube.position.z + 5;
     camera.lookAt(cube.position);
@@ -140,7 +132,6 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-// Redimensionar
 function onWindowResize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -149,5 +140,4 @@ function onWindowResize() {
 
 window.addEventListener('resize', onWindowResize);
 
-// Inicializar
 init();
