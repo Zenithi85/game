@@ -7,7 +7,7 @@
 
 body {
     font-family: 'Orbitron', monospace;
-    background: linear-gradient(135deg, #0c0c0c, #1a1a2e); /* Gradiente escuro pro tema 3D */
+    background: linear-gradient(135deg, #0c0c0c, #1a1a2e);
     color: #fff;
     overflow: hidden;
     height: 100vh;
@@ -23,13 +23,13 @@ header {
     background: rgba(0, 0, 0, 0.7);
     text-align: center;
     z-index: 10;
-    backdrop-filter: blur(10px); /* Efeito de desfoque moderno */
+    backdrop-filter: blur(10px);
 }
 
 header h1 {
     font-size: 2rem;
     margin-bottom: 0.5rem;
-    text-shadow: 0 0 10px #00ff00; /* Brilho verde */
+    text-shadow: 0 0 10px #00ff00;
 }
 
 header p {
@@ -115,7 +115,7 @@ header p {
     }
     
     #gameCanvas {
-        height: calc(100vh - 150px); /* Ajusta pra caber UI em mobile */
+        height: calc(100vh - 150px);
     }
 }
 
